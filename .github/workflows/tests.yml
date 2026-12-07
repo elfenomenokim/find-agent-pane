@@ -17,18 +17,14 @@ jobs:
         # Linux only: GitHub's macOS arm64 runners were out of capacity and cancelled every queued
         # job (2026-11-21). macOS is covered by the fixtures captured on two Mac minis.
         os: [ubuntu-latest]
-        python: ["3.10", "3.11", "3.12", "3.13"]
-        include:
-          # ubuntu-latest no longer ships Python 3.9
-          - os: ubuntu-22.04
-            python: "3.9"
+        python: ["3.11", "3.12", "3.13"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install pytest
