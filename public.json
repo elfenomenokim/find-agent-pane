@@ -94,6 +94,8 @@
     "docs/diagrams/owner.dark.svg",
     "docs/diagrams/owner.ko.light.svg",
     "docs/diagrams/owner.ko.dark.svg",
-    "public.json"
+    "public.json",
+    "docs/social.json",
+    "docs/social.png"
   ]
 }

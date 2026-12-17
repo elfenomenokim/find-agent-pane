@@ -1,0 +1,17 @@
+{
+  "name": "find-agent-pane",
+  "sentence": "A command-line tool that lists your tmux panes with the coding agent running in each one.",
+  "tag": "PYTHON · TMUX",
+  "terminal": [
+    "$ find-agent-pane --all-servers",
+    "%57  claude   resume=2318a67c-730",
+    "%15  codex    resume=01a19b70-8ad",
+    "%0   gemini   /tmp/fap-agents/work",
+    "%1   unknown  2 owners: gemini, aider"
+  ],
+  "flow": [
+    "One ps, one tmux list-panes",
+    "Owner of each pane by executable",
+    "Agent, PID and session hint"
+  ]
+}
