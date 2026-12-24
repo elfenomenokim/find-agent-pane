@@ -1,0 +1,64 @@
+{
+ "out": "owner{ko}.{theme}",
+ "width": 560,
+ "accent": ["#0F172A", "#22C55E"],
+ "stack": [
+  {
+   "box": ["tmux pane %7", "tmux 창 %7"],
+   "note": ["which agent runs here?", "여기서 어떤 에이전트가 돌고 있나"]
+  },
+  {
+   "arrow": ""
+  },
+  {
+   "box": ["A shell and a start script", "셸과 실행 스크립트"],
+   "note": ["looked through, not counted", "지나쳐 봄, 세지 않음"],
+   "look": "dashed"
+  },
+  {
+   "arrow": ""
+  },
+  {
+   "box": ["claude", "claude"],
+   "note": ["this one owns the pane", "이 창의 주인"],
+   "look": "accent"
+  },
+  {
+   "cols": [
+    [
+     {
+      "arrow": ""
+     },
+     {
+      "box": ["Its helper", "보조"],
+      "note": ["codex mcp-server", "codex mcp-server"],
+      "look": "dashed"
+     }
+    ],
+    [
+     {
+      "arrow": ""
+     },
+     {
+      "box": ["Its job", "시킨 일"],
+      "note": ["codex exec …", "codex exec …"],
+      "look": "dashed"
+     }
+    ],
+    [
+     {
+      "arrow": ""
+     },
+     {
+      "box": ["Its tool", "도구"],
+      "note": ["ugrep", "ugrep"],
+      "look": "dashed"
+     }
+    ]
+   ]
+  },
+  {
+   "text": ["What the owner started is not counted either.", "주인이 띄운 것도 세지 않습니다."]
+  }
+ ]
+}

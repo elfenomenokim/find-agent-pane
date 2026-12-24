@@ -16,22 +16,22 @@ tmux 창마다 어떤 코딩 에이전트가 돌고 있는지 알려 주는 명�
 
 </div>
 
-에이전트 14종을 실제 창에서 확인 · macOS·Linux 실제 세션에서 뜬 시험 창 51개 · 실행 한 번에 `ps` 한 번, `tmux` 한 번
+에이전트 14종을 실제 창에서 확인 · 시험 창 51개(그중 46개는 macOS·Linux 실제 세션) · 실행 한 번에 `ps` 한 번, `tmux` 한 번
 
 ```console
 $ find-agent-pane --all-servers
-%57   fenok-next:1.1   claude    22201     ~/…/claude-code-hub     resume=2318a67c-730
-%15   fenok-next:1.1   codex     89823     ~/…/00_Workspace_Ops    resume=01a19b70-8ad
-%0    fap:1.1          gemini    3140370   /tmp/fap-agents/work
-%1    -                unknown   -         -                       2 owners: gemini 200, aider 300
+%0   shop:0.0   claude    3203   /tmp/demo/shop    resume=7c1e52d0-3b1
+%1   shop:0.1   codex     3205   /tmp/demo/blog    resume=0193c2aa-7f1
+%2   shop:0.2   goose     3207   /tmp/demo/notes
+%1   -          unknown   -      -                 2 owners: gemini 200, aider 300
 ```
 
-<sub>세 대의 기기(맥 미니 M5, 맥 미니 M4, Linux 시험 서버)의 실제 창에서 뽑은 줄입니다(경로는 줄임). 마지막 줄은 주인이 둘인 시험 자료입니다.</sub>
+<sub>시험용 tmux 서버에 같은 이름의 대역 프로그램을 띄운 출력입니다(경로는 줄임). 마지막 줄은 주인이 둘인 시험 자료입니다.</sub>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/find-agent-pane/main/docs/diagrams/owner.ko.dark.svg">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/find-agent-pane/main/docs/diagrams/owner.ko.light.svg" width="600" alt="창에서 zsh가 ccd 실행기를, 실행기가 claude를 띄움. claude가 주인. claude가 띄운 MCP 보조 프로세스, 작업으로 띄운 codex, 이름이 버전 숫자인 ugrep은 모두 제외. exec -a claude bash로 띄운 셸은 에이전트가 아님.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/find-agent-pane/main/docs/diagrams/owner.ko.dark.png">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/find-agent-pane/main/docs/diagrams/owner.ko.light.png" width="560" alt="tmux 창 안의 셸과 실행 스크립트는 지나쳐 봅니다. 그 아래에서 도는 claude가 이 창의 주인입니다. 주인이 띄운 보조(codex mcp-server), 시킨 일(codex exec), 도구(ugrep)는 세지 않습니다.">
   </picture>
 </p>
 
@@ -41,7 +41,7 @@ tmux에서 코딩 에이전트 여러 개를 함께 돌리면, 스크립트가 �
 Codex 창에 메시지를 보내거나, 사고 뒤 맞는 세션을 다시 이어 붙이거나, 상태 줄을 보여 줄 때입니다.
 가장 쉬운 방법인 `ps -t <tty> | grep claude`는 첫 주에 깨집니다.
 
-- 실행기(`zsh -lic ccd`, `env FOO=1 codex`)가 실제 프로그램을 가립니다.
+- 실행기(`zsh -lic my-claude`, `env FOO=1 codex`)가 실제 프로그램을 가립니다.
 - Claude Code는 프로세스 이름을 버전 숫자로 바꾸고, 자식 프로세스도 같은 이름을 물려받습니다.
 - 에이전트가 띄운 MCP 서버나 다른 에이전트가 주인처럼 보입니다.
 - 어떤 에이전트는 자기를 다시 띄워서 같은 프로그램이 두 번 나타납니다.

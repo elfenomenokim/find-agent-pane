@@ -4,10 +4,10 @@
   "tag": "PYTHON · TMUX",
   "terminal": [
     "$ find-agent-pane --all-servers",
-    "%57  claude   resume=2318a67c-730",
-    "%15  codex    resume=01a19b70-8ad",
-    "%0   gemini   /tmp/fap-agents/work",
-    "%1   unknown  2 owners: gemini, aider"
+    "%0  claude   resume=7c1e52d0-3b1",
+    "%1  codex    resume=0193c2aa-7f1",
+    "%2  goose    /tmp/demo/notes",
+    "%3  unknown  2 owners: gemini, aider"
   ],
   "flow": [
     "One ps, one tmux list-panes",

@@ -16,22 +16,22 @@ A command-line tool that lists your tmux panes with the coding agent running in 
 
 </div>
 
-14 agents, each identified in a live pane · 51 test panes from real macOS and Linux sessions · one `ps` and one `tmux` call per run
+14 agents, each identified in a live pane · 51 test panes, 46 of them from real macOS and Linux sessions · one `ps` and one `tmux` call per run
 
 ```console
 $ find-agent-pane --all-servers
-%57   fenok-next:1.1   claude    22201     ~/…/claude-code-hub     resume=2318a67c-730
-%15   fenok-next:1.1   codex     89823     ~/…/00_Workspace_Ops    resume=01a19b70-8ad
-%0    fap:1.1          gemini    3140370   /tmp/fap-agents/work
-%1    -                unknown   -         -                       2 owners: gemini 200, aider 300
+%0   shop:0.0   claude    3203   /tmp/demo/shop    resume=7c1e52d0-3b1
+%1   shop:0.1   codex     3205   /tmp/demo/blog    resume=0193c2aa-7f1
+%2   shop:0.2   goose     3207   /tmp/demo/notes
+%1   -          unknown   -      -                 2 owners: gemini 200, aider 300
 ```
 
-<sub>Rows from real panes on three machines (Mac mini M5, Mac mini M4, a Linux test host; paths shortened). The last row is the two-owner test fixture.</sub>
+<sub>Stand-in programs in a throwaway tmux server (paths shortened). The last row is the two-owner test fixture.</sub>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/find-agent-pane/main/docs/diagrams/owner.dark.svg">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/find-agent-pane/main/docs/diagrams/owner.light.svg" width="600" alt="A pane runs zsh, which runs a ccd launcher, which runs claude. claude is the owner. Its MCP server helper, a codex it started as work, and a ugrep whose process name is a version number are all ignored. A shell started as 'exec -a claude bash' is not an agent.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/find-agent-pane/main/docs/diagrams/owner.dark.png">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/find-agent-pane/main/docs/diagrams/owner.light.png" width="560" alt="A tmux pane holds a shell and a start script, which are looked through. Below them runs claude, the owner of the pane. Its helper (codex mcp-server), a job it gave (codex exec) and a tool (ugrep) are not counted.">
   </picture>
 </p>
 
@@ -41,7 +41,7 @@ When several coding agents run in tmux, scripts need to know which pane is which
 message to the Codex pane, to resume the right session after a crash, to show a status line. The
 obvious check, `ps -t <tty> | grep claude`, breaks the first week:
 
-- a launcher (`zsh -lic ccd`, `env FOO=1 codex`) hides the real program;
+- a launcher (`zsh -lic my-claude`, `env FOO=1 codex`) hides the real program;
 - Claude Code renames its process to its version number, and its children inherit that name;
 - an agent's MCP servers and the other agents it starts look like owners;
 - some agents re-exec themselves, so the same program appears twice;
