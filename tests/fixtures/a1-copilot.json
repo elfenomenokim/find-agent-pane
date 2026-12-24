@@ -14,7 +14,7 @@
   "pane_current_command": "bash",
   "pane_current_path": "/tmp/fap-agents/work",
   "pane_title": "GitHub Copilot",
-  "feno_launcher": ""
+  "launcher": ""
  },
  "processes": [
   {

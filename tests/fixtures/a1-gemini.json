@@ -14,7 +14,7 @@
   "pane_current_command": "bash",
   "pane_current_path": "/tmp/fap-agents/work",
   "pane_title": "◇  Ready (work)",
-  "feno_launcher": ""
+  "launcher": ""
  },
  "processes": [
   {
@@ -45,7 +45,7 @@
    "stat": "Sl+",
    "tty": "pts/0",
    "ucomm": "node",
-   "args": "~/.local/share/feno-node/node-v22.23.5-linux-arm64/bin/node --max-old-space-size=5962 /tmp/fap-agents/node_modules/.bin/gemini"
+   "args": "~/.local/share/app-node/node-v22.23.5-linux-arm64/bin/node --max-old-space-size=5962 /tmp/fap-agents/node_modules/.bin/gemini"
   },
   {
    "pid": 3140315,

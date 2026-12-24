@@ -2,7 +2,7 @@
  "host": "m5",
  "os": "macOS 27.0 (Darwin 27.0.0) arm64",
  "captured_at": "2026-11-20T17:16:39Z",
- "socket": "/private/tmp/tmux-501/fh-orbit-81475",
+ "socket": "/private/tmp/tmux-501/app-81475",
  "pane_owned": true,
  "pane": {
   "pane_id": "%1",
@@ -14,7 +14,7 @@
   "pane_current_command": "bash",
   "pane_current_path": "~/work/project",
   "pane_title": "<host>",
-  "feno_launcher": ""
+  "launcher": ""
  },
  "processes": [
   {
@@ -35,7 +35,7 @@
    "stat": "Ss",
    "tty": "??",
    "ucomm": "tmux-3.5a",
-   "args": "tmux -L fh-orbit-81475 new-session -d -s main -n sender bash --noprofile --norc -i",
+   "args": "tmux -L app-81475 new-session -d -s main -n sender bash --noprofile --norc -i",
    "role": "parent"
   }
  ],

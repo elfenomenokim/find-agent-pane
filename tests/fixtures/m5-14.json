@@ -2,11 +2,11 @@
  "host": "m5",
  "os": "macOS 27.0 (Darwin 27.0.0) arm64",
  "captured_at": "2026-11-20T17:16:39Z",
- "socket": "/private/tmp/tmux-501/migration-20260927/fenok-next",
+ "socket": "/private/tmp/tmux-501/migration-20260927/demo",
  "pane_owned": true,
  "pane": {
   "pane_id": "%105",
-  "session": "fenok-next",
+  "session": "demo",
   "window_index": "7",
   "pane_index": "1",
   "pane_pid": 34697,
@@ -14,7 +14,7 @@
   "pane_current_command": "2.1.328",
   "pane_current_path": "~/work/project",
   "pane_title": "✳ Claude Code",
-  "feno_launcher": "mccd"
+  "launcher": "claude2"
  },
  "processes": [
   {
@@ -25,7 +25,7 @@
    "stat": "Ss+",
    "tty": "ttys026",
    "ucomm": "2.1.328",
-   "args": "claude --dangerously-skip-permissions --model opus[1m] --settings ~/.cache/atlas-host/claude-hooks-daec9029-1116-49b4-93f1-60c2bc7e51c3.json --effort medium --session-id daec9029-1116-49b4-93f1-60c2bc7e51c3"
+   "args": "claude --dangerously-skip-permissions --model opus[1m] --settings ~/.cache/app/claude-hooks-daec9029-1116-49b4-93f1-60c2bc7e51c3.json --effort medium --session-id daec9029-1116-49b4-93f1-60c2bc7e51c3"
   },
   {
    "pid": 35167,
@@ -35,7 +35,7 @@
    "stat": "S+",
    "tty": "ttys026",
    "ucomm": "python3.12",
-   "args": "~/.feno/python/venv/bin/python3 ~/work/project --route {\"command\":\"/bin/bash\",\"args\":[\"-c\",<prose>],\"identity_files\":[\"~/.local/share/feno/atlas-reverse/rea/bin/rea\",\"~/.local/share/feno/atlas-reverse/env …<truncated>"
+   "args": "~/.app/python/venv/bin/python3 ~/work/project --route {\"command\":\"/bin/bash\",\"args\":[\"-c\",<prose>],\"identity_files\":[\"~/.local/share/app/tools/rea/bin/rea\",\"~/.local/share/app/tools/env …<truncated>"
   },
   {
    "pid": 58225,
@@ -45,7 +45,7 @@
    "stat": "Ss",
    "tty": "??",
    "ucomm": "zsh",
-   "args": "/bin/zsh -c source ~/.claude-mona/shell-snapshots/snapshot-zsh-1795098919680-khc41d.sh 2>/dev/null || true && \\builtin setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_BRACE_CCL NO_MAGIC_EQUAL_SUBST NO_EQUALS 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which<prose>unseten …<truncated>"
+   "args": "/bin/zsh -c source ~/.claude-work/shell-snapshots/snapshot-zsh-1795098919680-khc41d.sh 2>/dev/null || true && \\builtin setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_BRACE_CCL NO_MAGIC_EQUAL_SUBST NO_EQUALS 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which<prose>unseten …<truncated>"
   },
   {
    "pid": 50786,
@@ -65,7 +65,7 @@
    "stat": "Ss",
    "tty": "??",
    "ucomm": "zsh",
-   "args": "/bin/zsh -c source ~/.claude-mona/shell-snapshots/snapshot-zsh-1795098919680-khc41d.sh 2>/dev/null || true && \\builtin setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_BRACE_CCL NO_MAGIC_EQUAL_SUBST NO_EQUALS 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which<prose>unseten …<truncated>"
+   "args": "/bin/zsh -c source ~/.claude-work/shell-snapshots/snapshot-zsh-1795098919680-khc41d.sh 2>/dev/null || true && \\builtin setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_BRACE_CCL NO_MAGIC_EQUAL_SUBST NO_EQUALS 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which<prose>unseten …<truncated>"
   },
   {
    "pid": 50661,
@@ -85,7 +85,7 @@
    "stat": "Ss",
    "tty": "??",
    "ucomm": "zsh",
-   "args": "/bin/zsh -c source ~/.claude-mona/shell-snapshots/snapshot-zsh-1795098919680-khc41d.sh 2>/dev/null || true && \\builtin setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_BRACE_CCL NO_MAGIC_EQUAL_SUBST NO_EQUALS 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which<prose>unseten …<truncated>"
+   "args": "/bin/zsh -c source ~/.claude-work/shell-snapshots/snapshot-zsh-1795098919680-khc41d.sh 2>/dev/null || true && \\builtin setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_BRACE_CCL NO_MAGIC_EQUAL_SUBST NO_EQUALS 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which<prose>unseten …<truncated>"
   },
   {
    "pid": 50624,
@@ -115,7 +115,7 @@
    "stat": "Ss",
    "tty": "??",
    "ucomm": "zsh",
-   "args": "/bin/zsh -c source ~/.claude-mona/shell-snapshots/snapshot-zsh-1795098919680-khc41d.sh 2>/dev/null || true && \\builtin setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_BRACE_CCL NO_MAGIC_EQUAL_SUBST NO_EQUALS 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which<prose>unseten …<truncated>"
+   "args": "/bin/zsh -c source ~/.claude-work/shell-snapshots/snapshot-zsh-1795098919680-khc41d.sh 2>/dev/null || true && \\builtin setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_BRACE_CCL NO_MAGIC_EQUAL_SUBST NO_EQUALS 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which<prose>unseten …<truncated>"
   },
   {
    "pid": 50590,
@@ -135,7 +135,7 @@
    "stat": "Ss",
    "tty": "??",
    "ucomm": "zsh",
-   "args": "/bin/zsh -c source ~/.claude-mona/shell-snapshots/snapshot-zsh-1795098919680-khc41d.sh 2>/dev/null || true && \\builtin setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_BRACE_CCL NO_MAGIC_EQUAL_SUBST NO_EQUALS 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which<prose>unseten …<truncated>"
+   "args": "/bin/zsh -c source ~/.claude-work/shell-snapshots/snapshot-zsh-1795098919680-khc41d.sh 2>/dev/null || true && \\builtin setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_BRACE_CCL NO_MAGIC_EQUAL_SUBST NO_EQUALS 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which<prose>unseten …<truncated>"
   },
   {
    "pid": 50729,
@@ -155,7 +155,7 @@
    "stat": "Ss",
    "tty": "??",
    "ucomm": "zsh",
-   "args": "/bin/zsh -c source ~/.claude-mona/shell-snapshots/snapshot-zsh-1795098919680-khc41d.sh 2>/dev/null || true && \\builtin setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_BRACE_CCL NO_MAGIC_EQUAL_SUBST NO_EQUALS 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which<prose>unseten …<truncated>"
+   "args": "/bin/zsh -c source ~/.claude-work/shell-snapshots/snapshot-zsh-1795098919680-khc41d.sh 2>/dev/null || true && \\builtin setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_BRACE_CCL NO_MAGIC_EQUAL_SUBST NO_EQUALS 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which<prose>unseten …<truncated>"
   },
   {
    "pid": 50741,
@@ -185,7 +185,7 @@
    "stat": "Ss",
    "tty": "??",
    "ucomm": "zsh",
-   "args": "/bin/zsh -c source ~/.claude-mona/shell-snapshots/snapshot-zsh-1795098919680-khc41d.sh 2>/dev/null || true && \\builtin setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_BRACE_CCL NO_MAGIC_EQUAL_SUBST NO_EQUALS 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which<prose>unseten …<truncated>"
+   "args": "/bin/zsh -c source ~/.claude-work/shell-snapshots/snapshot-zsh-1795098919680-khc41d.sh 2>/dev/null || true && \\builtin setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_BRACE_CCL NO_MAGIC_EQUAL_SUBST NO_EQUALS 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which<prose>unseten …<truncated>"
   },
   {
    "pid": 50647,
@@ -205,7 +205,7 @@
    "stat": "Ss",
    "tty": "??",
    "ucomm": "zsh",
-   "args": "/bin/zsh -c source ~/.claude-mona/shell-snapshots/snapshot-zsh-1795098919680-khc41d.sh 2>/dev/null || true && \\builtin setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_BRACE_CCL NO_MAGIC_EQUAL_SUBST NO_EQUALS 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which<prose>unseten …<truncated>"
+   "args": "/bin/zsh -c source ~/.claude-work/shell-snapshots/snapshot-zsh-1795098919680-khc41d.sh 2>/dev/null || true && \\builtin setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_BRACE_CCL NO_MAGIC_EQUAL_SUBST NO_EQUALS 2>/dev/null || true && { \\builtin unalias -- 'which'; \\builtin unset -f -- 'which<prose>unseten …<truncated>"
   },
   {
    "pid": 50668,
@@ -225,12 +225,12 @@
    "stat": "Ss",
    "tty": "??",
    "ucomm": "tmux",
-   "args": "~/.local/opt/tmux-3.5a-jemalloc/bin/tmux -S /private/tmp/tmux-501/migration-20260927/fenok-next -f ~/.local/state/fenok-next-migration/20260927/runtime/fenok-next-a49e20d54282/tmux.conf new-session -d -s fenok-next -c ~/work/project",
+   "args": "~/.local/opt/tmux-3.5a-jemalloc/bin/tmux -S /private/tmp/tmux-501/migration-20260927/demo -f ~/.local/state/demo-migration/20260927/runtime/demo-release/tmux.conf new-session -d -s demo -c ~/work/project",
    "role": "parent"
   }
  ],
  "expected_family": "claude",
- "evidence": "pane pid 34697 ucomm=2.1.328 argv0='claude'; @feno_launcher='mccd'",
+ "evidence": "pane pid 34697 ucomm=2.1.328 argv0='claude'; @launcher='claude2'",
  "agent_families": [
   "claude"
  ],

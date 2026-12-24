@@ -2,11 +2,11 @@
  "host": "m5",
  "os": "macOS 27.0 (Darwin 27.0.0) arm64",
  "captured_at": "2026-11-20T17:16:39Z",
- "socket": "/private/tmp/tmux-501/feno-consent-allow",
+ "socket": "/private/tmp/tmux-501/consent-tool",
  "pane_owned": true,
  "pane": {
   "pane_id": "%0",
-  "session": "feno-consent-allow",
+  "session": "consent-tool",
   "window_index": "1",
   "pane_index": "1",
   "pane_pid": 87751,
@@ -14,7 +14,7 @@
   "pane_current_command": "consent-allow",
   "pane_current_path": "/",
   "pane_title": "<host>",
-  "feno_launcher": ""
+  "launcher": ""
  },
  "processes": [
   {
@@ -25,7 +25,7 @@
    "stat": "Ss+",
    "tty": "ttys011",
    "ucomm": "consent-allow",
-   "args": "~/.local/libexec/feno-consent-allow/consent-allow --duration 86400"
+   "args": "~/.local/libexec/consent-tool/consent-allow --duration 86400"
   },
   {
    "pid": 87510,
@@ -35,12 +35,12 @@
    "stat": "Ss",
    "tty": "??",
    "ucomm": "tmux",
-   "args": "~/.local/opt/tmux-3.5a-jemalloc/bin/tmux -L feno-consent-allow new-session -d -s feno-consent-allow ~/.local/libexec/feno-consent-allow/consent-allow --duration 86400",
+   "args": "~/.local/opt/tmux-3.5a-jemalloc/bin/tmux -L consent-tool new-session -d -s consent-tool ~/.local/libexec/consent-tool/consent-allow --duration 86400",
    "role": "parent"
   }
  ],
  "expected_family": "none",
- "evidence": "pane pid 87751 ucomm=consent-allow argv0='~/.local/libexec/feno-consent-allow/consent-allow'",
+ "evidence": "pane pid 87751 ucomm=consent-allow argv0='~/.local/libexec/consent-tool/consent-allow'",
  "agent_families": [],
  "agent_process_count": 0
 }

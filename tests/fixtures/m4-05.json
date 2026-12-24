@@ -2,11 +2,11 @@
  "host": "m4",
  "os": "macOS 27.0 (Darwin 27.0.0) arm64",
  "captured_at": "2026-11-20T17:15:25Z",
- "socket": "mona",
+ "socket": "work",
  "pane_owned": true,
  "pane": {
   "pane_id": "%0",
-  "session": "mona",
+  "session": "work",
   "window_index": "1",
   "pane_index": "1",
   "pane_pid": 2157,
@@ -14,7 +14,7 @@
   "pane_current_command": "zsh",
   "pane_current_path": "~/work/project",
   "pane_title": "<host>",
-  "feno_launcher": ""
+  "launcher": ""
  },
  "processes": [
   {
@@ -35,7 +35,7 @@
    "stat": "Ss",
    "tty": "??",
    "ucomm": "tmux-3.5a",
-   "args": "~/.local/bin/tmux-3.5a -L mona new-session -d -s mona -e FENO_ACTOR=mona -e CLAUDE_CONFIG_DIR=~/.claude-mona -c ~/work/project",
+   "args": "~/.local/bin/tmux-3.5a -L work new-session -d -s work -e APP_ACTOR=work -e CLAUDE_CONFIG_DIR=~/.claude-work -c ~/work/project",
    "role": "parent"
   }
  ],

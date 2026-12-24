@@ -29,7 +29,7 @@ only. Standard library only, Python 3.9+.
 - `find_agent_pane/core.py`: classification and ownership rules.
 - `find_agent_pane/cli.py`: tmux and ps reading, output.
 - `find_agent_pane/agents.json`: the agent table.
-- `tests/fixtures/*.json`: real panes captured from live agents.
+- `tests/fixtures/*.json`: real panes captured from live agents; session, launcher and path names in them are invented.
 
 ### Test
 

@@ -2,7 +2,7 @@
  "host": "m5",
  "os": "macOS 27.0 (Darwin 27.0.0) arm64",
  "captured_at": "2026-11-20T17:16:39Z",
- "socket": "/private/tmp/fx.kuVYtd/tmux-501/mona",
+ "socket": "/private/tmp/fx.kuVYtd/tmux-501/work",
  "pane_owned": true,
  "pane": {
   "pane_id": "%0",
@@ -14,7 +14,7 @@
   "pane_current_command": "bash",
   "pane_current_path": "~/work/project",
   "pane_title": "<host>",
-  "feno_launcher": ""
+  "launcher": ""
  },
  "processes": [
   {
@@ -35,7 +35,7 @@
    "stat": "Ss",
    "tty": "??",
    "ucomm": "tmux-3.5a",
-   "args": "tmux -L mona new-session -d -s main exec -a claude bash --noprofile --norc -i",
+   "args": "tmux -L work new-session -d -s main exec -a claude bash --noprofile --norc -i",
    "role": "parent"
   }
  ],

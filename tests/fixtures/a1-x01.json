@@ -14,7 +14,7 @@
    "stat": "Sl",
    "tty": "?",
    "ucomm": "codex",
-   "args": "~/.local/share/feno-node/node-v22.23.5-linux-arm64/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex app-server proxy"
+   "args": "~/.local/share/app-node/node-v22.23.5-linux-arm64/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex app-server proxy"
   },
   {
    "pid": 2477968,
@@ -24,7 +24,7 @@
    "stat": "Ss",
    "tty": "?",
    "ucomm": "bash",
-   "args": "bash -c export LANG=C.UTF-8; export LC_ALL=C.UTF-8; export TERM=xterm-256color; export FENO_ACTOR=mona; export FENO_PERSONA=mona; export CLAUDE_CONFIG_DIR=$HOME/.claude-mona; case \"$SSH_ORIGINAL_COMMAND\" in \"<prose>$SSH_ORIGINAL_COMMAND\" ;; esac",
+   "args": "bash -c export LANG=C.UTF-8; export LC_ALL=C.UTF-8; export TERM=xterm-256color; export APP_ACTOR=work; export APP_PROFILE=work; export CLAUDE_CONFIG_DIR=$HOME/.claude-work; case \"$SSH_ORIGINAL_COMMAND\" in \"<prose>$SSH_ORIGINAL_COMMAND\" ;; esac",
    "role": "parent"
   },
   {

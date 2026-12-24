@@ -14,7 +14,7 @@
   "pane_current_command": null,
   "pane_current_path": null,
   "pane_title": null,
-  "feno_launcher": null
+  "launcher": null
  },
  "processes": [
   {
@@ -45,7 +45,7 @@
    "stat": "S+",
    "tty": "ttys006",
    "ucomm": "python3.12",
-   "args": "~/.feno/python/venv/bin/python3 ~/work/project --route {\"command\":\"ssh\",\"args\":[\"-T\",\"-o\",\"BatchMode=yes\",\"-o\",\"ConnectTimeout=8\",\"m5\",\"source \\\"$HOME/.local/share/feno/atlas-reverse/env.sh\\\"; exec \\\"$HOM …<truncated>"
+   "args": "~/.app/python/venv/bin/python3 ~/work/project --route {\"command\":\"ssh\",\"args\":[\"-T\",\"-o\",\"BatchMode=yes\",\"-o\",\"ConnectTimeout=8\",\"m5\",\"source \\\"$HOME/.local/share/app/tools/env.sh\\\"; exec \\\"$HOM …<truncated>"
   },
   {
    "pid": 83467,
@@ -55,7 +55,7 @@
    "stat": "Ss",
    "tty": "??",
    "ucomm": "tmux",
-   "args": "tmux -L ad2login new-session -d -s ad2login -x 220 -y 50 zsh",
+   "args": "tmux -L login new-session -d -s login -x 220 -y 50 zsh",
    "role": "parent"
   }
  ],

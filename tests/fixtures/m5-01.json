@@ -2,7 +2,7 @@
  "host": "m5",
  "os": "macOS 27.0 (Darwin 27.0.0) arm64",
  "captured_at": "2026-11-20T17:16:39Z",
- "socket": "/private/tmp/atlas-host-mistral/cache/tmux/tmux-501/orbit-scratch-c690c184a7",
+ "socket": "/private/tmp/app-mistral/cache/tmux/tmux-501/scratch-c690c184a7",
  "pane_owned": true,
  "pane": {
   "pane_id": "%0",
@@ -14,7 +14,7 @@
   "pane_current_command": "zsh",
   "pane_current_path": "~/work/project",
   "pane_title": "<host>",
-  "feno_launcher": ""
+  "launcher": ""
  },
  "processes": [
   {
@@ -35,7 +35,7 @@
    "stat": "Ss",
    "tty": "??",
    "ucomm": "tmux-3.5a",
-   "args": "tmux -L orbit-scratch-c690c184a7 new-session -d -s scratch-boot",
+   "args": "tmux -L scratch-c690c184a7 new-session -d -s scratch-boot",
    "role": "parent"
   }
  ],

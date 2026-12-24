@@ -14,7 +14,7 @@
    "stat": "Sl",
    "tty": "?",
    "ucomm": "codex",
-   "args": "~/.local/share/feno-node/node-v22.23.3-linux-arm64/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex -c features.code_mode_host=true app-server --listen unix://"
+   "args": "~/.local/share/app-node/node-v22.23.3-linux-arm64/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex -c features.code_mode_host=true app-server --listen unix://"
   },
   {
    "pid": 2552,
@@ -24,7 +24,7 @@
    "stat": "Sl",
    "tty": "?",
    "ucomm": "node",
-   "args": "node ~/.local/share/feno-node/node-v22.23.3-linux-arm64/bin/codex -c features.code_mode_host=true app-server --listen unix://",
+   "args": "node ~/.local/share/app-node/node-v22.23.3-linux-arm64/bin/codex -c features.code_mode_host=true app-server --listen unix://",
    "role": "parent"
   }
  ],
