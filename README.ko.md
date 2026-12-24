@@ -16,17 +16,17 @@ tmux 창마다 어떤 코딩 에이전트가 돌고 있는지 알려 주는 명�
 
 </div>
 
-에이전트 14종을 실제 창에서 확인 · 시험 창 51개(그중 46개는 macOS·Linux 실제 세션) · 실행 한 번에 `ps` 한 번, `tmux` 한 번
+에이전트 14종을 실제 창에서 확인 · 시험 창 52개(그중 46개는 macOS·Linux 실제 세션) · 실행 한 번에 `ps` 한 번, `tmux` 한 번
 
 ```console
 $ find-agent-pane --all-servers
 %0   shop:0.0   claude    3203   /tmp/demo/shop    resume=7c1e52d0-3b1
 %1   shop:0.1   codex     3205   /tmp/demo/blog    resume=0193c2aa-7f1
 %2   shop:0.2   goose     3207   /tmp/demo/notes
-%1   -          unknown   -      -                 2 owners: gemini 200, aider 300
+%3   shop:1.0   unknown   -      /tmp/demo/shop    2 owners: codex 3209, goose 3211
 ```
 
-<sub>시험용 tmux 서버에 같은 이름의 대역 프로그램을 띄운 출력입니다(경로는 줄임). 마지막 줄은 주인이 둘인 시험 자료입니다.</sub>
+<sub>시험용 tmux 서버에 같은 이름의 대역 프로그램을 띄운 출력입니다(경로는 줄임). 마지막 창은 `sh -c 'codex & goose & wait'`로 에이전트 둘을 띄운 것이라 추측하지 않습니다.</sub>
 
 <p align="center">
   <picture>
@@ -95,7 +95,8 @@ tmux send-keys -t "$pane" 'run the tests' Enter
    `python`)이 실행하는 스크립트를 봅니다. 뒤에 오는 인자는 근거가 아닙니다. Claude를 언급하는
    Codex 프롬프트도 Codex입니다.
 3. **실행기 벗기기.** `env A=1 X`, `sh -c X`, `zsh -lic X`. 셸의 `argv[0]`은 `-c`로 프로그램을
-   지정할 때만 봅니다. 그래서 `exec -a claude bash`는 셸입니다.
+   지정할 때만 봅니다. 그래서 `exec -a claude bash`는 셸입니다. 실행기 줄의 첫 낱말이 아니라 그 아래에서
+   도는 에이전트를 셉니다. `sh -c 'codex & goose'`는 에이전트가 둘입니다.
 4. **버전 숫자 이름은 `argv[0]`을 따릅니다.** Claude Code가 자기 이름을 버전으로 바꾸기 때문입니다.
 5. **보조 프로세스는 작업.** 에이전트 아래의 일회성 플래그(`-p`, `--print`), 보조 명령(`mcp-server`,
    `exec`, `app-server`, `run`), 도구 런타임은 제외합니다. 창에 보조 실행만 있으면 그것이 그 창의
@@ -104,7 +105,8 @@ tmux send-keys -t "$pane" 'run the tests' Enter
 7. **같은 에이전트 사슬 정리.** 감싼 실행기는 실제 프로그램에 주인 자리를 넘깁니다(`node … crush`
    → `crush`). 실행 파일이 같은 자식은 복제(Gemini는 자기를 다시 띄움)라서 부모가 주인입니다.
 8. **주인이 둘이면 앞쪽 하나, 아니면 `unknown`.** 주인 하나만 앞에서 실행 중(`pgid == tpgid`)이고
-   나머지가 모두 멈춰 있으면 그 하나를 고릅니다. 그 밖에는 `unknown`입니다.
+   나머지가 모두 멈춰 있으면 그 하나를 고릅니다. 그 밖에는 `unknown`이고 `candidates`에
+   모두 나옵니다.
 
 ## 에이전트
 

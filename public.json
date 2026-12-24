@@ -40,6 +40,7 @@
     "tests/fixtures/handmade-kimi-clone.json",
     "tests/fixtures/handmade-nested-worker.json",
     "tests/fixtures/handmade-node-to-binary.json",
+    "tests/fixtures/handmade-two-agents-one-shell.json",
     "tests/fixtures/handmade-two-live-owners.json",
     "tests/fixtures/m4-01.json",
     "tests/fixtures/m4-02.json",

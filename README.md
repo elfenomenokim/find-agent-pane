@@ -16,17 +16,17 @@ A command-line tool that lists your tmux panes with the coding agent running in 
 
 </div>
 
-14 agents, each identified in a live pane · 51 test panes, 46 of them from real macOS and Linux sessions · one `ps` and one `tmux` call per run
+14 agents, each identified in a live pane · 52 test panes, 46 of them from real macOS and Linux sessions · one `ps` and one `tmux` call per run
 
 ```console
 $ find-agent-pane --all-servers
 %0   shop:0.0   claude    3203   /tmp/demo/shop    resume=7c1e52d0-3b1
 %1   shop:0.1   codex     3205   /tmp/demo/blog    resume=0193c2aa-7f1
 %2   shop:0.2   goose     3207   /tmp/demo/notes
-%1   -          unknown   -      -                 2 owners: gemini 200, aider 300
+%3   shop:1.0   unknown   -      /tmp/demo/shop    2 owners: codex 3209, goose 3211
 ```
 
-<sub>Stand-in programs in a throwaway tmux server (paths shortened). The last row is the two-owner test fixture.</sub>
+<sub>Stand-in programs in a throwaway tmux server (paths shortened). The last pane runs `sh -c 'codex & goose & wait'`: two agents, so no guess.</sub>
 
 <p align="center">
   <picture>
@@ -95,7 +95,8 @@ owner pid, working directory, session hint, pane title. `unknown` rows show ever
    (`node`, `bun`, `deno`, `python`) runs. Later arguments are never identity: a Codex prompt that
    mentions Claude stays Codex.
 3. **Launchers are unwrapped.** `env A=1 X`, `sh -c X`, `zsh -lic X`. A shell's own `argv[0]` is
-   ignored unless it names a program with `-c`, so `exec -a claude bash` is a shell.
+   ignored unless it names a program with `-c`, so `exec -a claude bash` is a shell. The agents that
+   run below a launcher count, not the first word of its line: `sh -c 'codex & goose'` is two agents.
 4. **Version-shaped names defer to `argv[0]`**, because Claude Code renames itself to its version.
 5. **Helpers are work, not owners.** Headless flags (`-p`, `--print`), helper subcommands
    (`mcp-server`, `exec`, `app-server`, `run`) and tool runtimes below an agent are ignored. A
@@ -105,7 +106,8 @@ owner pid, working directory, session hint, pane title. `unknown` rows show ever
    `crush`); a child with the same executable is a clone (Gemini re-execs itself) and the parent
    keeps ownership.
 8. **Two owners: the foreground one, or `unknown`.** When exactly one owner is in the foreground
-   (`pgid == tpgid`) and the others are stopped, it wins. Otherwise the pane is `unknown`.
+   (`pgid == tpgid`) and the others are stopped, it wins. Otherwise the pane is `unknown` and
+   `candidates` lists them all.
 
 ## Agents
 

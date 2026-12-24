@@ -6,7 +6,9 @@ The rules (see DESIGN.md in the research folder for their history):
    entry script; later argv tokens are payload and never identity;
 3. launchers (env assignments, shell -c, our aliases) are unwrapped to their first real token;
 4. helper invocations (headless flags, helper subcommands, tool runtimes) are never owners;
-5. walking down from the pane pid, the first classified process on a branch owns it;
+5. walking down from the pane pid, the first classified process on a branch owns it; a launcher
+   shell stands for its program only when no agent runs below it (`sh -c 'codex & goose & wait'`
+   is two agents, not codex);
 6. a same-family direct chain collapses: a wrapper hands ownership down to the real binary, a
    same-executable child is a clone and the parent keeps it;
 7. several owners: keep the single foreground (pgid == tpgid, not stopped) one when all others are
@@ -205,26 +207,49 @@ def session_hint(family: str, args: str, table: Table) -> str | None:
     return None
 
 
+def _is_launcher(proc: Proc, table: Table) -> bool:
+    """A shell or env that names an agent as the program it starts, not the agent itself."""
+    first = os.path.basename((_split(proc.args) or [""])[0]).lower()
+    ucomm = os.path.basename(proc.ucomm).lower()
+    return table.family_of_exe(ucomm) is None and any(
+        name in table.shells or name == "env" for name in (ucomm, first))
+
+
+def _owner_hint(pid: int, family: str, procs: dict[int, Proc], table: Table) -> str | None:
+    """The session of the owner, from its own arguments or those of the launcher above it."""
+    hint = session_hint(family, procs[pid].args, table)
+    parent = procs.get(procs[pid].ppid)
+    if hint or parent is None or not _is_launcher(parent, table):
+        return hint
+    return session_hint(family, parent.args, table) if classify(parent, table)[0] == family else None
+
+
 def resolve(pane_pid: int, procs: dict[int, Proc], table: Table) -> Verdict:
     """Owner of the pane rooted at pane_pid (rules 5-7)."""
     children: dict[int, list[int]] = {}
     for p in procs.values():
         children.setdefault(p.ppid, []).append(p.pid)
-    owners: list[tuple[int, str]] = []
-    headless: list[tuple[int, str]] = []
-    stack, seen = [pane_pid], set()
-    while stack:
-        pid = stack.pop()
+    seen: set[int] = set()
+
+    def walk(pid: int) -> list[tuple[int, str, bool]]:
         if pid in seen or pid not in procs:
-            continue
+            return []
         seen.add(pid)
         fam, helper, _ = classify(procs[pid], table)
-        if fam:
-            # A helper invocation (headless flag, helper subcommand) below another agent is that
-            # agent's work. With no agent above it on this branch, it is the pane's own run.
-            (headless if helper else owners).append((pid, fam))
-            continue
-        stack.extend(sorted(children.get(pid, ()), reverse=True))
+        own = [(pid, fam, helper)] if fam else []
+        if own and not _is_launcher(procs[pid], table):
+            return own
+        below = [found for child in sorted(children.get(pid, ())) for found in walk(child)]
+        # Only helpers below a launcher of a full agent: the launcher speaks for the agent.
+        if own and not helper and all(is_helper for _, _, is_helper in below):
+            return own
+        return below or own
+
+    found = walk(pane_pid)
+    # A helper invocation (headless flag, helper subcommand) below another agent is that
+    # agent's work. With no agent above it on this branch, it is the pane's own run.
+    owners = [(pid, fam) for pid, fam, helper in found if not helper]
+    headless = [(pid, fam) for pid, fam, helper in found if helper]
     one_shot = False
     if not owners and headless:
         owners, one_shot = headless, True
@@ -232,14 +257,14 @@ def resolve(pane_pid: int, procs: dict[int, Proc], table: Table) -> Verdict:
         return Verdict(None, evidence="no agent process under the pane")
     if len(owners) == 1:
         pid, fam = owners[0]
-        return Verdict(fam, pid, session_hint(fam, procs[pid].args, table),
+        return Verdict(fam, pid, _owner_hint(pid, fam, procs, table),
                        f"{fam} {os.path.basename(procs[pid].ucomm) or '?'} pid {pid}"
                        + (" (headless run)" if one_shot else ""), headless=one_shot)
     fg = [o for o in owners if _foreground(procs[o[0]])]
     stopped = [o for o in owners if "T" in procs[o[0]].stat]
     if len(fg) == 1 and len(stopped) == len(owners) - 1:
         pid, fam = fg[0]
-        return Verdict(fam, pid, session_hint(fam, procs[pid].args, table),
+        return Verdict(fam, pid, _owner_hint(pid, fam, procs, table),
                        f"{fam} pid {pid} in the foreground; {len(stopped)} stopped", owners)
     desc = ", ".join(f"{fam} {pid}{' (stopped)' if 'T' in procs[pid].stat else ''}" for pid, fam in owners)
     return Verdict("unknown", evidence=f"{len(owners)} owners: {desc}", candidates=owners)

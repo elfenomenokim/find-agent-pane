@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "find-agent-pane"
-version = "0.1.0"
+version = "0.1.1"
 description = "List tmux panes with the coding agent that owns each one, from process evidence alone."
 readme = "README.md"
 requires-python = ">=3.9"

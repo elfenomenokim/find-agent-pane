@@ -78,3 +78,28 @@ def test_runtime_entry_scripts():
 def test_session_hint():
     d = {1: P("zsh", "-zsh", 1, 0), 2: P("claude", "claude --resume 9f0c1d2e-aaaa-bbbb-cccc-ddddeeeeffff", 2, 1)}
     assert resolve_pane(1, d, TABLE).session_hint == "9f0c1d2e-aaaa-bbbb-cccc-ddddeeeeffff"
+
+
+def tree(*rows):
+    return {pid: Proc(pid, ppid, ucomm, args, 1, 1, "S+") for pid, ppid, ucomm, args in rows}
+
+
+def test_a_shell_line_counts_the_agents_it_runs():
+    shell = (1, 0, "sh", "sh -c codex & goose & wait")
+    both = resolve_pane(1, tree(shell, (2, 1, "codex", "codex"), (3, 1, "goose", "goose")), TABLE)
+    assert (both.family, both.candidates) == ("unknown", [(2, "codex"), (3, "goose")])
+    twice = resolve_pane(1, tree(shell, (2, 1, "codex", "codex"), (3, 1, "codex", "codex")), TABLE)
+    assert twice.family == "unknown"
+    left = resolve_pane(1, tree(shell, (3, 1, "goose", "goose")), TABLE)
+    assert (left.family, left.owner_pid) == ("goose", 3)
+
+
+def test_a_launcher_still_stands_for_its_only_agent():
+    launcher = (1, 0, "zsh", "zsh -lic 'codex resume 0193c2aa-7f10-7abc-8def-5566778899aa'")
+    alone = resolve_pane(1, tree(launcher), TABLE)
+    assert (alone.family, alone.owner_pid) == ("codex", 1)
+    child = resolve_pane(1, tree(launcher, (2, 1, "codex", "codex")), TABLE)
+    assert (child.family, child.owner_pid, child.session_hint) == \
+        ("codex", 2, "0193c2aa-7f10-7abc-8def-5566778899aa")
+    helper = resolve_pane(1, tree(launcher, (2, 1, "codex", "codex app-server")), TABLE)
+    assert (helper.family, helper.owner_pid, helper.headless) == ("codex", 1, False)

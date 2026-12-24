@@ -5,6 +5,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-24
+
+### Fixed
+
+- A pane whose shell line starts several agents (`sh -c 'codex & goose & wait'`) was reported as the first one. The
+  search stopped at the shell, because its line names an agent. It now looks below the launcher: two live agents are
+  `unknown` with both as candidates, and when only the second one is left, that one owns the pane.
+
 ## [0.1.0] - 2026-11-21
 
 ### Added

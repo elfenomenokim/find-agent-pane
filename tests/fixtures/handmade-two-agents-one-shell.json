@@ -1,0 +1,43 @@
+{
+ "host": "handmade",
+ "os": "macOS",
+ "pane": {
+  "pane_id": "%3",
+  "pane_pid": 100,
+  "pane_tty": "/dev/ttys005"
+ },
+ "processes": [
+  {
+   "pid": 100,
+   "ppid": 1,
+   "pgid": 100,
+   "tpgid": 100,
+   "stat": "Ss+",
+   "tty": "ttys005",
+   "ucomm": "sh",
+   "args": "sh -c codex & goose & wait"
+  },
+  {
+   "pid": 200,
+   "ppid": 100,
+   "pgid": 100,
+   "tpgid": 100,
+   "stat": "S+",
+   "tty": "ttys005",
+   "ucomm": "codex",
+   "args": "codex"
+  },
+  {
+   "pid": 300,
+   "ppid": 100,
+   "pgid": 100,
+   "tpgid": 100,
+   "stat": "S+",
+   "tty": "ttys005",
+   "ucomm": "goose",
+   "args": "goose"
+  }
+ ],
+ "expected_family": "unknown",
+ "evidence": "one shell line started codex and goose and both are alive: ambiguous, not the first word of the line"
+}
