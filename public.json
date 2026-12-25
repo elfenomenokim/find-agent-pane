@@ -1,6 +1,6 @@
 {
   "repo": "find-agent-pane",
-  "description": "A command-line tool that lists tmux panes with the coding agent running in each one, from process evidence alone.",
+  "description": "CLI that lists tmux panes and shows which coding agent runs in each: Claude Code, Codex, Gemini CLI and more, without hooks.",
   "topics": [
     "tmux",
     "coding-agents",
@@ -74,6 +74,8 @@
     "tests/fixtures/m5-x03.json",
     "README.md",
     "README.ko.md",
+    "docs/reference.md",
+    "docs/ko/reference.md",
     "AGENTS.md",
     "CONTRIBUTING.md",
     "SECURITY.md",
@@ -89,6 +91,10 @@
     ".github/workflows/claude.yml",
     ".github/workflows/tests.yml",
     "docs/logo.svg",
+    "docs/demo/find-agent-pane.gif",
+    "docs/demo/find-agent-pane-dark.gif",
+    "docs/demo/find-agent-pane.tape",
+    "docs/demo/find-agent-pane-dark.tape",
     "docs/diagrams/owner.dark.png",
     "docs/diagrams/owner.dark.svg",
     "docs/diagrams/owner.json",

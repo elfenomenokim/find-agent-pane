@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "find-agent-pane"
-version = "0.1.1"
-description = "List tmux panes with the coding agent that owns each one, from process evidence alone."
+version = "0.1.2"
+description = "CLI that lists tmux panes and shows which coding agent runs in each: Claude Code, Codex, Gemini CLI and more, without hooks."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"

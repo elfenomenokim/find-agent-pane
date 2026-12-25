@@ -103,3 +103,28 @@ def test_a_launcher_still_stands_for_its_only_agent():
         ("codex", 2, "0193c2aa-7f10-7abc-8def-5566778899aa")
     helper = resolve_pane(1, tree(launcher, (2, 1, "codex", "codex app-server")), TABLE)
     assert (helper.family, helper.owner_pid, helper.headless) == ("codex", 1, False)
+
+
+def test_the_command_says_why_it_lists_nothing(monkeypatch, capsys):
+    from find_agent_pane import cli
+
+    pane = dict(zip(cli.FIELDS, ["%0", "10", "", "/tmp", "t", "s", "0", "0"]), server="default")
+    monkeypatch.setattr(cli.shutil, "which", lambda name: "/usr/bin/tmux")
+    monkeypatch.setattr(cli, "snapshot", lambda: tree((10, 1, "claude", "claude")))
+    monkeypatch.setattr(cli, "panes", lambda prefix, errors=None: [dict(pane)])
+
+    assert cli.main(["--agent", "claude-code", "--json"]) == 0      # an alias is the family
+    assert json.loads(capsys.readouterr().out)["family"] == "claude"
+    assert cli.main(["--agent", "codex"]) == 0
+    assert capsys.readouterr().err == "find-agent-pane: no codex pane among 1 (--all lists every pane)\n"
+    with pytest.raises(SystemExit):
+        cli.main(["--agent", "claud"])
+    assert "unknown agent 'claud'; known: agy, aider" in capsys.readouterr().err
+
+    monkeypatch.setattr(cli, "panes", lambda prefix, errors: errors.append("no server running on /x") or [])
+    assert cli.main([]) == 0
+    assert capsys.readouterr() == ("", "find-agent-pane: no tmux server to read (no server running on /x)\n")
+
+    monkeypatch.setattr(cli.shutil, "which", lambda name: None)
+    assert cli.main([]) == 1
+    assert "tmux is not installed" in capsys.readouterr().err

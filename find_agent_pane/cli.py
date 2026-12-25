@@ -5,6 +5,7 @@ import argparse
 import glob
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -30,6 +31,8 @@ def snapshot() -> dict[int, Proc]:
             continue
         pid, ppid, pgid, tpgid, stat, tty, ucomm = parts[:7]
         args = parts[7] if len(parts) > 7 else ucomm
+        if args.startswith("pi --import="):
+            args = "pi"  # a wrapper that imports Pi leaves its own arguments in the list; they are not Pi's
         try:
             procs[int(pid)] = Proc(int(pid), int(ppid), ucomm, args, int(pgid), int(tpgid), stat, tty)
         except ValueError:
@@ -61,11 +64,13 @@ def servers(args) -> list[list[str]]:
     return [["-S", p] for p in found if os.path.exists(p)]
 
 
-def panes(prefix: list[str]) -> list[dict]:
+def panes(prefix: list[str], errors: list[str] | None = None) -> list[dict]:
     fmt = SEP.join("#{%s}" % f for f in FIELDS)
     proc = subprocess.run(["tmux", *prefix, "list-panes", "-a", "-F", fmt],
                           capture_output=True, text=True, timeout=10)
     if proc.returncode != 0:
+        if errors is not None:
+            errors.append(proc.stderr.strip())
         return []
     rows, seen = [], set()
     for line in proc.stdout.splitlines():
@@ -101,11 +106,27 @@ def main(argv=None) -> int:
     args = p.parse_args(argv)
 
     user_table = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "find-agent-pane/agents.json"
-    table = Table.load([user_table, *args.agents])
+    for path in args.agents:
+        if not path.is_file():
+            p.error(f"--agents: no such file: {path}")
+    try:
+        table = Table.load([user_table, *args.agents])
+    except (OSError, ValueError, KeyError, AttributeError) as error:
+        p.error(f"agent table ({', '.join(map(str, [user_table, *args.agents]))}): {error!r}")
+    wanted = []
+    for name in args.agent or ():
+        low = name.lower()
+        family = low if low in table.families or low == "unknown" else table.by_exe.get(low)
+        if not family:
+            p.error(f"--agent: unknown agent {name!r}; known: {', '.join(sorted(table.families))}, unknown")
+        wanted.append(family)
+    if not shutil.which("tmux"):
+        print("find-agent-pane: tmux is not installed, or not on PATH", file=sys.stderr)
+        return 1
     procs = snapshot()
-    rows = []
+    rows, errors = [], []
     for prefix in servers(args):
-        for pane in panes(prefix):
+        for pane in panes(prefix, errors):
             pid = int(pane["pane_pid"]) if pane["pane_pid"].isdigit() else 0
             v = resolve_pane(pid, procs, table)
             rows.append({
@@ -116,10 +137,17 @@ def main(argv=None) -> int:
                 "title": pane["pane_title"], "evidence": v.evidence,
                 "candidates": [{"pid": c[0], "family": c[1]} for c in v.candidates],
             })
-    if args.agent:
-        rows = [r for r in rows if r["family"] in args.agent]
+    read = len(rows)
+    if wanted:
+        rows = [r for r in rows if r["family"] in wanted]
     elif not args.all:
         rows = [r for r in rows if r["family"]]
+    if not rows and not args.json:  # say why nothing is listed; stdout stays empty for scripts
+        if not read:
+            why = f"no tmux server to read ({errors[0]})" if errors and errors[0] else "no tmux server to read"
+        else:
+            why = f"no {' or '.join(wanted) if wanted else 'agent'} pane among {read} (--all lists every pane)"
+        print(f"find-agent-pane: {why}", file=sys.stderr)
     multi = len({r["server"] for r in rows}) > 1
     for r in rows:
         if args.json:

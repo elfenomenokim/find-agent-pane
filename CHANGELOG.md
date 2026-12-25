@@ -3,7 +3,22 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses `MAJOR.MINOR.PATCH`.
 
-## [Unreleased]
+## [0.1.2] - 2026-12-26
+
+### Fixed
+
+- With no tmux server, no matching pane or a mistyped `--agent`, the command printed nothing.
+  It now says why on stderr; an unknown `--agent` name is an error that lists the known ones.
+- `--agent` accepts a command name of an agent (`claude-code` means `claude`).
+- Without tmux installed it printed a traceback; it now says tmux is missing.
+- A missing `--agents` file was ignored, and a broken one printed a traceback; both are reported.
+
+### Changed
+
+- A process listed as `pi --import=...` (a wrapper around Pi) is read as `pi`.
+- README rewritten around one example with a recorded demo; the rules, the agent table and the
+  comparison moved to `docs/reference.md` and `docs/ko/reference.md`. The `send-keys` example no
+  longer types into the current pane when no Codex pane exists.
 
 ## [0.1.1] - 2026-12-24
 
